@@ -1,0 +1,338 @@
+/* Virtual Oven HMI Stylesheet */
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-blue: #38bdf8;
+    --heater-on-bg: rgba(249, 115, 22, 0.2);
+    --heater-on-border: #f97316;
+    --heater-on-text: #fb923c;
+    --alarm-active-bg: rgba(239, 68, 68, 0.25);
+    --alarm-active-border: #ef4444;
+    --alarm-active-text: #f87171;
+    --normal-bg: rgba(34, 197, 94, 0.15);
+    --normal-border: #22c55e;
+    --normal-text: #4ade80;
+    --font-stack: -apple-system, BlinkMacSystemFont, "Vazirmatn", "Segoe UI", Roboto, Tahoma, sans-serif;
+}
+
+@font-face {
+    font-family: vazir;
+    src: url(fonts/Vazir.ttf);
+}
+
+* {
+    font-family: vazir;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.hmi-container {
+    width: 100%;
+    max-width: 950px;
+    background: #111827;
+    border-radius: 16px;
+    border: 1px solid #1f2937;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+/* Header */
+.hmi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header-info h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.sound-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sound-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #475569;
+}
+
+.sound-toggle-btn.muted {
+    opacity: 0.6;
+    border-color: #64748b;
+    color: var(--text-secondary);
+}
+
+.connection-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+    border: 1px solid var(--card-border);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #eab308;
+    transition: background 0.3s ease;
+}
+
+.status-connected .status-dot {
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+}
+
+.status-disconnected .status-dot {
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444;
+}
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.25rem;
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: #475569;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.card-icon {
+    font-size: 1.4rem;
+}
+
+.card-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+}
+
+.card-subtext {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* Temperature Display */
+.temp-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.temp-value {
+    font-size: 2.75rem;
+    font-weight: 800;
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: var(--accent-blue);
+    letter-spacing: -1px;
+}
+
+.temp-unit {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Badges for Heater and Alarm */
+.status-badge {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+/* Heater States */
+.state-on {
+    background-color: var(--heater-on-bg);
+    border: 1px solid var(--heater-on-border);
+    color: var(--heater-on-text);
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);
+}
+
+.state-off {
+    background-color: rgba(148, 163, 184, 0.1);
+    border: 1px solid #475569;
+    color: #94a3b8;
+}
+
+/* Alarm States */
+.state-normal {
+    background-color: var(--normal-bg);
+    border: 1px solid var(--normal-border);
+    color: var(--normal-text);
+}
+
+.state-alarm {
+    background-color: var(--alarm-active-bg);
+    border: 1px solid var(--alarm-active-border);
+    color: var(--alarm-active-text);
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.5);
+    animation: pulse-alarm 1.2s infinite;
+}
+
+@keyframes pulse-alarm {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 25px rgba(239, 68, 68, 0.7);
+    }
+}
+
+/* Action Button */
+.btn-reset {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.btn-reset:hover {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.btn-reset:active {
+    transform: scale(0.98);
+}
+
+.btn-reset:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.action-feedback {
+    min-height: 1.2rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    transition: color 0.3s;
+}
+
+.action-feedback.success {
+    color: #4ade80;
+}
+
+.action-feedback.error {
+    color: #f87171;
+}
+
+/* Footer */
+.hmi-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--card-border);
+    padding-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+    .hmi-container {
+        padding: 1.25rem;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}

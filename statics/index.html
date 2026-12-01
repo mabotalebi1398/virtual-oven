@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مانیتورینگ کوره مجازی | Virtual Oven HMI</title>
+    <link rel="stylesheet" href="HMI.css">
+</head>
+<body>
+    <div class="hmi-container">
+        <!-- فایل صوتی آلارم -->
+        <audio id="alarmAudio" src="sfx/sfx.mp3" preload="auto"></audio>
+
+        <!-- هدر و وضعیت ارتباط -->
+        <header class="hmi-header">
+            <div class="header-info">
+                <h1>پنل مانیتورینگ کوره مجازی</h1>
+                <p class="subtitle">Virtual Oven HMI & Control Dashboard</p>
+            </div>
+            <div class="header-controls">
+                <button id="soundToggleBtn" class="sound-toggle-btn" type="button" title="قطع / وصل صدای آلارم (کلیک برای تست)">
+                    <span id="soundIcon">🔊</span>
+                    <span id="soundLabel">صدا فعال</span>
+                </button>
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-label" id="connectionLabel">در حال اتصال...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- پنل اصلی شاخص‌ها و اطلاعات -->
+        <main class="dashboard-grid">
+            <!-- نمایش مقدار دما -->
+            <div class="card temp-card">
+                <div class="card-header">
+                    <span class="card-icon">🌡️</span>
+                    <h3>دمای کوره</h3>
+                </div>
+                <div class="card-body">
+                    <div class="temp-display">
+                        <span id="tempValue" class="temp-value">--</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="card-subtext">اندازه‌گیری لحظه‌ای توسط سنسور</div>
+                </div>
+            </div>
+
+            <!-- وضعیت هیتر -->
+            <div class="card heater-card" id="heaterCard">
+                <div class="card-header">
+                    <span class="card-icon">🔥</span>
+                    <h3>وضعیت هیتر</h3>
+                </div>
+                <div class="card-body">
+                    <div id="heaterBadge" class="status-badge state-off">
+                        خاموش (OFF)
+                    </div>
+                    <div class="card-subtext" id="heaterSubtext">المان حرارتی غیرفعال است</div>
+                </div>
+            </div>
+
+            <!-- وضعیت آلارم -->
+            <div class="card alarm-card" id="alarmCard">
+                <div class="card-header">
+                    <span class="card-icon">🚨</span>
+                    <h3>وضعیت آلارم</h3>
+                </div>
+                <div class="card-body">
+                    <div id="alarmBadge" class="status-badge state-normal">
+                        عادی (Normal)
+                    </div>
+                    <div class="card-subtext" id="alarmSubtext">دمای کوره در محدوده مجاز است</div>
+                </div>
+            </div>
+
+            <!-- دکمه فرمان ریست آلارم -->
+            <div class="card action-card">
+                <div class="card-header">
+                    <span class="card-icon">⏹️</span>
+                    <h3>کنترل فرمان‌ها</h3>
+                </div>
+                <div class="card-body">
+                    <button id="resetAlarmBtn" class="btn btn-reset">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">ریست آلارم (Reset Alarm)</span>
+                    </button>
+                    <div id="actionFeedback" class="action-feedback"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- فوتر و زمان آخرین بروزرسانی -->
+        <footer class="hmi-footer">
+            <div>سیستم مانیتورینگ بلادرنگ کوره مجازی</div>
+            <div>آخرین به‌روزرسانی: <span id="lastUpdate">--:--:--</span></div>
+        </footer>
+    </div>
+
+    <script src="HMI.js"></script>
+</body>
+</html>
